@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:24.0.5
+    container_name: keycloak_demo
+    environment:
+      KEYCLOAK_ADMIN: admin
+      KEYCLOAK_ADMIN_PASSWORD: admin
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./keycloak-import:/opt/keycloak/data/import
+    command: start-dev --import-realm
+
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: mailpit_demo
+    ports:
+      - "1025:1025" # SMTP port
+      - "8025:8025" # Web Dashboard port
+    restart: unless-stopped
