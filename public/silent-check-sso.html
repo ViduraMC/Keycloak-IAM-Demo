@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Silent Check SSO</title>
+  </head>
+  <body>
+    <script>
+      // Forward the Keycloak authentication message to the parent React window
+      parent.postMessage(location.href, location.origin);
+    </script>
+  </body>
+</html>
